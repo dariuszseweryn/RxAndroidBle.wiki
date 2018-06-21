@@ -9,13 +9,13 @@ With the current library architecture it is impossible to mitigate this behaviou
 
 ### Kotlin
 ```kotlin
-RxJavaPlugins.setErrorHandler({ error ->
+RxJavaPlugins.setErrorHandler { error ->
     if (error is UndeliverableException && error.cause is BleException) {
-        return // ignore BleExceptions as they were surely delivered at least once
+        return@setErrorHandler // ignore BleExceptions as they were surely delivered at least once
     }
     // add other custom handlers if needed
     throw error
-})
+}
 ```
 ### Java
 ```java
