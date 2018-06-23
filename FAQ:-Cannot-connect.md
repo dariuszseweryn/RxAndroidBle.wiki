@@ -11,3 +11,8 @@ Direct connect to a peripheral (`RxBleDevice.establishConnection(autoConnect = f
 Some Android [devices](https://github.com/Polidea/RxAndroidBle/issues/440) (i.e. Huawei, Asus) are [reportedly](https://stackoverflow.com/questions/50813617/rxandroidble2-working-differently-in-scanning-and-connecting-across-android-phon#comment88806014_50813617) not handling well connecting to a peripheral if there is an ongoing BLE scan.
 
 - To have a solution that works on most of the devices out there you _must_ first stop the scan before you start to connect to a peripheral.
+
+### Connect right after scanning
+Some devices [are not connecting properly right after the BLE scan](https://github.com/googlesamples/android-BluetoothLeGatt/issues/44) has finished.
+
+- This issue can be worked around by adding a delay of 500 ms between the end of the BLE scan and the beginning of a connection. (500 ms between disposing `RxBleClient.scanBleDevices()` and subscribing to `RxBleDevice.establishConnection()`
