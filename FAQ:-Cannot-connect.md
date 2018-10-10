@@ -8,7 +8,7 @@ Direct connect to a peripheral (`RxBleDevice.establishConnection(autoConnect = f
 - To mitigate the problem you should track the changes in the `BluetoothAdapter`'s state and always scan your peripheral before connecting (whether you know that adapter was turned off or do not know it was turned off).
 
 ### Connect while scanning
-Some Android [devices](https://github.com/Polidea/RxAndroidBle/issues/440) (i.e. Huawei, Asus) are [reportedly](https://stackoverflow.com/questions/50813617/rxandroidble2-working-differently-in-scanning-and-connecting-across-android-phon#comment88806014_50813617) not handling well connecting to a peripheral if there is an ongoing BLE scan.
+Some Android [devices](https://github.com/Polidea/RxAndroidBle/issues/440) (i.e. Huawei, Asus) are [reportedly](https://stackoverflow.com/questions/50813617/rxandroidble2-working-differently-in-scanning-and-connecting-across-android-phon#comment88806014_50813617) not handling well connecting to a peripheral if there is an ongoing BLE scan. [Sometimes it is a system service initiated scan.](https://devzone.nordicsemi.com/f/nordic-q-a/29128/long-connection-delay-with-android-ios-superfast/115710#115710)
 
 - To have a solution that works on most of the devices out there you _must_ first stop the scan before you start to connect to a peripheral.
 
