@@ -20,7 +20,7 @@ RxJavaPlugins.setErrorHandler { error ->
 ### Java
 ```java
 RxJavaPlugins.setErrorHandler(error -> {
-    if (error instanceof UndeliverableException && error.cause instanceof BleException) {
+    if (error instanceof UndeliverableException && error.getCause() instanceof BleException) {
         return; // ignore BleExceptions as they were surely delivered at least once
     }
     // add other custom handlers if needed
