@@ -17,7 +17,7 @@ There are two potential benefits of using a custom operation:
 Example by [@RobLewis](https://github.com/RobLewis) — [source](https://gist.github.com/RobLewis/fc20bde8ce71c7da2040d04b2ba3c156)
 
 <details>
-<summary>Code</summary>
+<summary>Click to see the code</summary>
 
 ```java
 package net.grlewis.cufftest;
@@ -75,7 +75,7 @@ public class GetGattOperation implements RxBleCustomOperation<BluetoothGatt> {
 `BluetoothGatt.refresh()` refreshes internals (e.g. service/characteristic caches) of a particular `BluetoothGatt`. 
 
 <details>
-<summary>Code</summary>
+<summary>Click to see the code</summary>
 
 ```java
 RxBleCustomOperation<Void> bluetoothGattRefreshCustomOp = (bluetoothGatt, rxBleGattCallback, scheduler) -> {
@@ -99,7 +99,7 @@ RxBleCustomOperation<Void> bluetoothGattRefreshCustomOp = (bluetoothGatt, rxBleG
 ## Discover services bypassing library cache
 
 <details>
-<summary>Code</summary>
+<summary>Click to see the code</summary>
 
 ```java
 RxBleCustomOperation<List<BluetoothGattService>> discoverServicesCustomOp = (bluetoothGatt, rxBleGattCallback, scheduler) -> {
@@ -116,7 +116,7 @@ RxBleCustomOperation<List<BluetoothGattService>> discoverServicesCustomOp = (blu
 ## Optimise batch write
 
 <details>
-<summary>Code</summary>
+<summary>Click to see the code</summary>
 
 ```java
 RxBleCustomOperation<Void> optimisedWriteOp = (bluetoothGatt, rxBleGattCallback, scheduler) -> Observable.create(
