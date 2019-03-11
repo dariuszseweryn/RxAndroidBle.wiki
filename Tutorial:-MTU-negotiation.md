@@ -63,5 +63,4 @@ val disposable = bleDevice.establishConnection(false)
                 {  },
                 {  }
         )
-    }
 ```
