@@ -10,11 +10,11 @@ Below is an example how a MTU negotiating `Observable.Transformer<RxBleConnectio
 ```java
 private ObservableTransformer<RxBleConnection, RxBleConnection> mtuNegotiationObservableTransformer = upstream -> {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
-        return upstream.doOnSubscribe(ignoredDisposable -> Log.i("MTU", "MTU negotiation is not supported");
+        return upstream.doOnSubscribe(ignoredDisposable -> Log.i("MTU", "MTU negotiation is not supported"));
     }
 
     return upstream
-            .doOnSubscribe(ignoredDisposable -> Log.i("MTU", "MTU negotiation is supported")
+            .doOnSubscribe(ignoredDisposable -> Log.i("MTU", "MTU negotiation is supported"))
             .flatMapSingle(connection ->
                     connection.requestMtu(GATT_MTU_MAXIMUM)
                             .doOnSubscribe(ignoredDisposable -> Log.i("MTU", "Negotiating MTU started"))
