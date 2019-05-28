@@ -9,21 +9,21 @@ With the current library architecture it is impossible to mitigate this behaviou
 
 ### Kotlin
 ```kotlin
-RxJavaPlugins.setErrorHandler { error ->
-    if (error is UndeliverableException && error.cause is BleException) {
+RxJavaPlugins.setErrorHandler { throwable ->
+    if (throwable is UndeliverableException && throwable.cause is BleException) {
         return@setErrorHandler // ignore BleExceptions as they were surely delivered at least once
     }
     // add other custom handlers if needed
-    throw error
+    throw RuntimeException("Unexpected Throwable in RxJavaPlugins error handler", throwable)
 }
 ```
 ### Java
 ```java
-RxJavaPlugins.setErrorHandler(error -> {
-    if (error instanceof UndeliverableException && error.getCause() instanceof BleException) {
+RxJavaPlugins.setErrorHandler(throwable -> {
+    if (throwable instanceof UndeliverableException && throwable.getCause() instanceof BleException) {
         return; // ignore BleExceptions as they were surely delivered at least once
     }
     // add other custom handlers if needed
-    throw error;
+    throw new RuntimeException("Unexpected Throwable in RxJavaPlugins error handler", throwable);
 });
 ```
