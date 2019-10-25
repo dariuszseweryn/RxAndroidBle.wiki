@@ -1,3 +1,5 @@
+# Overview
+
 Running BLE connections in background is usually an important feature of applications meant for connected devices. To run `RxAndroidBle` in the background you need nothing different than for having an ordinary Android application running in the background.
 
 There are plenty of tutorials on how to run Android application in the background and copying them here has little sense — you can simply google the topic.
@@ -206,3 +208,19 @@ class ReactiveServiceConnection extends Observable<Service> implements ServiceCo
 </details>
 
 Keep in mind that your milage may vary as different phone vendors take different measures to keep app power consumption low. See www.dontkillmyapp.com.
+
+# Scanning
+Since API 26 (Oreo) Android OS exposes [a special BLE scan function](https://developer.android.com/reference/android/bluetooth/le/BluetoothLeScanner.html#startScan(java.util.List%3Candroid.bluetooth.le.ScanFilter%3E,%20android.bluetooth.le.ScanSettings,%20android.app.PendingIntent)) that is intended for scanning in the background. It promises to wake up the application via a `PendingIntent`. It is exposed in `RxAndroidBle` via [`BackgroundScanner`](https://github.com/Polidea/RxAndroidBle/blob/cd45621a87044f8245bbed2eeb0c809c5dbd6895/rxandroidble/src/main/java/com/polidea/rxandroidble2/scan/BackgroundScanner.java):
+```
+// Getting the BackgroundScanner
+BackgroundScanner backgroundScanner = rxBleClient.getBackgroundScanner();
+
+// To start the scan
+backgroundScanner.scanBleDeviceInBackground(/* PendingIntent */ pendingIntent, /* ScanSettings */ scanSettings, /* ScanFilter... */ scanFilter)
+
+// To stop the scan
+backgroundScanner.stopBackgroundBleScan(/* PendingIntent */ pendingIntent);
+
+// To convert the raw OS ScanResults to corresponding RxAndroidBle ScanResults
+List<ScanResult> scanResults = backgroundScanner.onScanResultReceived(/* Intent */ intent);
+```
