@@ -3,6 +3,15 @@ BLE transmission happen in packets. The default size of such a packet is called 
 
 There is however a possibility to negotiate a higher MTU. It was introduced in Android 5.0 to the API though it was possible to start the negotiation from the peripheral side even before.
 
+There is decent explanation how to optimally choose MTU value by [Chris Coleman](https://github.com/chrisc11) originally available [here](https://github.com/chrisc11/ble-guides/blob/master/ios-mtu.md). Long story short – optimal MTU in terms of throughput (given all data in each packet is used) is:
+```
+n * 27 - 4
+```
+Where `n` is an integer value. So these are the values:
+```
+23, 50, 77, 104, 131, 158, 185, 212, 239, 266, 293, 320, 347, 374, 401, 428, 455, 482, 509...
+```
+
 # Example
 Below is an example how a MTU negotiating `Observable.Transformer<RxBleConnection, RxBleConnection>` could look like:
 
