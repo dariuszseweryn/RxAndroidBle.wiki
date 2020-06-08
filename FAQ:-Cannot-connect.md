@@ -16,3 +16,8 @@ Some Android [devices](https://github.com/Polidea/RxAndroidBle/issues/440) (i.e.
 Some devices [are not connecting properly right after the BLE scan](https://github.com/googlesamples/android-BluetoothLeGatt/issues/44) has finished.
 
 - This issue can be worked around by adding a delay of 500 ms between the end of the BLE scan and the beginning of a connection. (500 ms between disposing `RxBleClient.scanBleDevices()` and subscribing to `RxBleDevice.establishConnection()`
+
+## Other notable issues
+
+### Environment rich in Bluetooth devices
+There was [an issue](https://issuetracker.google.com/issues/37068528#comment21) (reportedly fixed ~Android 7.0) that crashed Android Bluetooth stack when around 1990 Bluetooth devices were scanned.
