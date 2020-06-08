@@ -21,3 +21,6 @@ Some devices [are not connecting properly right after the BLE scan](https://gith
 
 ### Environment rich in Bluetooth devices
 There was [an issue](https://issuetracker.google.com/issues/37068528#comment21) (reportedly fixed ~Android 7.0) that crashed Android Bluetooth stack when around 1990 Bluetooth devices were scanned.
+
+### Calling `BluetoothGatt.close()` with wrong timing
+There is [an issue](https://issuetracker.google.com/issues/37121040) which can make keep an open connection to a BLE device despite calling `BluetoothGatt.close()` (this part is mitigated by the library as far as we are aware). There was a similar issue with connection being established at around the same time the app canceled connection resulting in the Android not being aware of it (nor app) but connection being kept established anyway (reference needed).
