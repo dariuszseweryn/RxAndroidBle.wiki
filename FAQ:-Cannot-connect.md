@@ -1,6 +1,7 @@
 # Known Android BLE Stack peculiarities
 
-This library aims for removing as much of Android related issues as possible so the user will not have to think about them. Unfortunately this is not always possible without a handicap on usefulness or aggressive actions to ensure proper behaviour.
+This library aims for removing as much of Android related issues as possible so the user will not have to think about them. Unfortunately this is not always possible without a handicap on usefulness or aggressive actions to ensure proper behaviour.  
+The usual symptom of Android BLE Stack issues is the dreaded `status=133` (or `0x85` in hexadecimal). It usually means that the OS was not been able to connect to a given peripheral. It may be because the peripheral is no longer advertising and it is a valid reason. For other mitigable scenarios read below.
 
 ### Connect without a scan
 Direct connect to a peripheral (`RxBleDevice.establishConnection(autoConnect = false)`) may not succeed until it will be scanned. The problem is that the Android OS exposes a 48 bit MAC address identifier which does not contain information about the address type (`public`/`random`/etc.). This information is contained by the internal Android BLE stack which is cleared once the `BluetoothAdapter` is turned off. After this clear if you try to connect to your peripheral the Android makes a guess under the hood to figure out the type address. If the guess will not be correct then a connection will not succeed until the device will get re-scanned. ([source](https://stackoverflow.com/questions/43476369/android-save-ble-device-to-reconnect-after-app-close/43482099#43482099))
