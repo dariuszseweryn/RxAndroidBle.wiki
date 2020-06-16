@@ -3,7 +3,7 @@ BLE transmission happen in packets. The default size of such a packet is called 
 
 There is however a possibility to negotiate a higher MTU. It was introduced in Android 5.0 to the API though it was possible to start the negotiation from the peripheral side even before.
 
-There is decent explanation how to optimally choose MTU value by [Chris Coleman](https://github.com/chrisc11) originally available [here](https://github.com/chrisc11/ble-guides/blob/master/ios-mtu.md). Long story short – optimal MTU in terms of throughput (given all data in each packet is used) is:
+There is decent explanation how to optimally choose MTU value by [Chris Coleman](https://github.com/chrisc11) originally available [here](https://github.com/chrisc11/ble-guides/blob/master/ios-mtu.md). Long story short – optimal MTU in terms of throughput [given default Packet Data Unit (PDU) / no data length extension] is:
 ```
 n * 27 - 4
 ```
