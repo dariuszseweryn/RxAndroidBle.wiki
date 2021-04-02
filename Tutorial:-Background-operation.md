@@ -224,3 +224,5 @@ backgroundScanner.stopBackgroundBleScan(/* PendingIntent */ pendingIntent);
 // To convert the raw OS ScanResults to corresponding RxAndroidBle ScanResults
 List<ScanResult> scanResults = backgroundScanner.onScanResultReceived(/* Intent */ intent);
 ```
+
+If you want to use foreground scan functions via a service on API 29 and above you should declare it in the `AndroidManifest.xml` with property `android:foregroundServiceType="location"` otherwise it will not get scan results — see readme for "Permissions".
